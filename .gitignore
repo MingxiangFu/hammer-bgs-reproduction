@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+output/
+
+# Large released files. Download them separately; see data/README.md.
+data/labeled_catalog.csv
+data/labeled_catalog-z-mass_emline.csv
+data/BGS_ALL_jpg_128/
+data/BGS_fullsize/
+data/Fig3_closest_samples/
+data/*gzd*
+data/*gzdecals*

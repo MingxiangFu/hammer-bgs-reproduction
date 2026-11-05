@@ -1,0 +1,59 @@
+# Example configuration file for visualize_main_label_samples.py
+
+# 数据文件路径
+catalog_file: 'data/labeled_catalog.csv'
+selection_module: 'utils/target_selection.py'
+selection: 'pure_sample'
+selection_secondary: 'main_sample'
+image_dir: 'data/BGS_ALL_jpg_128'
+output_prefix: 'output/Fig6_main_sample'
+
+# 分类参数
+max_classes: 7
+
+# 随机数控制
+random_seed: 42
+
+# 布局控制
+layout: combined    # 可选: 'grid', 'sequential', 'both'
+#sample_strategies: ['random', 'density', 'diverse']
+sample_strategies: ['random', 'density']
+n_per_strategy: 5
+strategy_titles: ['Random in Full Dataset','SHAPE_R > 20 with Highest Density']
+
+# 类别顺序控制 (手动指定显示顺序)
+
+# 新增样本选择策略参数
+#sample_strategy: density  # 可选: random, centroid, density, kmeans, diverse
+kde_bandwidth: 0.15      # 用于密度估计的带宽参数（仅在使用density策略时有效）
+kmeans_clusters: 9       # K-means分群数量（仅在使用kmeans策略时有效）
+r_thd: 20
+
+class_order:  # 注释掉以使用默认排序（按样本数量）
+  - 'barred_spirals'
+  - 'unbarred_spirals'
+  - 'smooth'
+  - 'irregular'
+  - 'edge_on_with_bulge'
+  - 'edge_on_no_bulge'
+  - 'defective' 
+
+display_name_map:
+  'barred_spirals': 'Barred\nSpirals'
+  'unbarred_spirals': 'Unbarred\nSpirals'
+  'smooth': 'Smooth'
+  'irregular': 'Irregular'
+  'edge_on_with_bulge': 'Edge-on\nWith Bulge'
+  'edge_on_no_bulge': 'Edge-on\nNo Bulge'
+  'defective': 'Defective'
+  'secondary_mergers': 'Mergers'
+  'secondary_pair_group': 'Pair\nGroup'
+
+#class_order:  # 注释掉以使用默认排序（按样本数量）
+#  - 'irregular'
+#  - 'edge_on_no_bulge'
+#  - 'smooth'
+#  - 'edge_on_with_bulge'
+#  - 'unbarred_spirals'
+#  - 'barred_spirals'
+#  - 'poor_quality' 

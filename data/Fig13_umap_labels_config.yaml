@@ -1,0 +1,88 @@
+# Configuration file for visualize_umap_labels.py
+
+# Data sources and outputs
+catalog_file: 'data/labeled_catalog.csv'
+output_file: 'output/Fig13_umap_labels_visualization.png'
+
+# UMAP visualization parameters
+figure_width: 12        # Figure width in inches
+figure_height: 24         # Figure height in inches
+umap_alpha: 0.02          # Transparency of points in UMAP plot (0.0-1.0)
+density_alpha: 0.01        # Transparency for density plot
+point_size: 6             # Size of points in scatter plots
+dpi: 300                  # DPI for output figure
+exclude_outliers: false   # Whether to exclude outliers from visualization
+
+# 子图布局和显示参数
+subplot_ratio: 1.0        # 子图大小比例，调整更大或更小的子图
+wspace: 0.2               # 子图水平间距
+hspace: 0.2               # 子图垂直间距
+show_ticks: True         # 是否显示坐标刻度
+legend_fontsize: 28        # 图例字体大小
+legend_location: 'lower right'  # 图例位置
+legend_frameon: true      # 图例是否有边框
+legend_framealpha: 0.7    # 图例边框透明度
+
+# 左侧标题布局
+left_title_width: 0.01    # 左侧标题预留宽度（越小间距越小）
+left_title_position: 0.005 # 左侧标题位置（越小越靠左）
+left_margin: 0.015        # 左侧页边距，控制子图左侧起始位置
+adjust_left_margin: true  # 是否自动调整左侧间距
+use_tight_layout: true    # 是否使用tight_layout布局（false时只使用subplots_adjust）
+
+# 标题和页边距设置
+title: 'UMAP Visualization of Galaxy Classifications'  # 主标题
+title_fontsize: 16        # 标题字体大小
+title_y: 0.97             # 标题垂直位置
+right_margin: 0.98        # 右侧页边距
+bottom_margin: 0          # 底部页边距
+top_margin: 0.95          # 顶部页边距
+
+# Performance parameters
+max_samples: 0            # Maximum number of samples to process (0 = all samples)
+max_points_kde: 500000     # Maximum number of points to use for density visualization
+
+# Main label ordering (defines the order in which labels appear in plots)
+main_label_order:
+  - 'smooth'
+  - 'barred_spirals'
+  - 'unbarred_spirals'
+  - 'edge_on_with_bulge'
+  - 'edge_on_no_bulge'
+  - 'irregular'
+  - 'defective'
+
+# Display names shown in the legend (unmapped labels keep their original names)
+display_name_map:
+  smooth: "Smooth"
+  barred_spirals: "Barred Spirals"
+  unbarred_spirals: "Unbarred Spirals"
+  edge_on_with_bulge: "Edge-On With Bulge"
+  edge_on_no_bulge: "Edge-On No Bulge"
+  irregular: "Irregular"
+  defective: "Defective"
+
+# Secondary label ordering
+secondary_label_order:
+  - 'smooth'
+  - 'barred_spirals'
+  - 'unbarred_spirals'
+  - 'edge_on_with_bulge'
+  - 'edge_on_no_bulge'
+  - 'irregular'
+  - 'defective'
+  - 'pair_group'
+  - 'mergers'
+
+# Custom color scheme (optional - will use default matplotlib colors if not provided)
+color_scheme:
+  - '#1f77b4'  # blue
+  - '#ff7f0e'  # orange
+  - '#2ca02c'  # green
+  - '#d62728'  # red
+  - '#9467bd'  # purple
+  - '#8c564b'  # brown
+  - '#e377c2'  # pink
+  - '#7f7f7f'  # gray
+  - '#bcbd22'  # yellow-green
+  - '#17becf'  # cyan 
