@@ -70,6 +70,8 @@ python scripts/FIG4a_draw_quality_start_images.py
 python scripts/FIG4bc_visualize_h5_scores.py --show_threshold_samples
 ```
 
+Panel (a) is saved as `output/Fig4a_quality_startup_images.pdf` and `.png`. Panels (b) and (c) are saved in `output/Fig4bc_defective_shuffled_components_thresh_0.10_with_samples_seed_42/` as `Fig4b_defective_shuffled_curve.png` and `Fig4c_defective_shuffled_threshold_samples.png`.
+
 ### Fig. 5 — reference images
 
 ```bash
