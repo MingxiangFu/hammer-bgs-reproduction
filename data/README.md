@@ -1,42 +1,38 @@
 # Data files
 
-中文说明：这里列出读者需要自行放置的数据，以及仓库里已经附带的小文件。
-
-The morphology catalog and the image cutouts are distributed separately from this code. Put them in this directory before running the scripts. The paths below are the ones the scripts expect.
+HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BGS) is distributed separately from this code. Place the released files in this directory before running the scripts. The paths below are those expected by the scripts.
 
 ## Files to obtain
 
-中文说明：大文件不在本仓库中，下载后按下列文件名放置。
-
-| File | Used for | Where to put it |
+| File | Used for | Path |
 | --- | --- | --- |
-| Morphology catalog | Most figures and all tables | `data/labeled_catalog.csv` |
-| Redshift and stellar-mass catalog | Figs. 9, 10, and 11 | `data/labeled_catalog-z-mass_emline.csv` |
-| 128-pixel cutouts, named `<index>.jpg` | Figs. 4, 5, 6, 10, 14, and 15 | `data/BGS_ALL_jpg_128/` |
+| Morphology catalog, `labeled_catalog.csv` | Most figures and all tables | `data/labeled_catalog.csv` |
+| DESI DR1 redshift and stellar-mass catalog, `labeled_catalog-z-mass_emline.csv` | Figs. 9, 10, and 11 | `data/labeled_catalog-z-mass_emline.csv` |
+| 128-pixel JPEGs, named `<index>.jpg` | Figs. 4, 5, 6, 10, 14, and 15 | `data/BGS_ALL_jpg_128/` |
 | Pre-trained and fine-tuned neighbor images | Fig. 3 | `data/Fig3_closest_samples/` |
+
+`BGS_ALL_jpg_128.zip` unpacks to `BGS_ALL_jpg_128/`. Each image is `<index>.jpg`.
 
 Download placeholders:
 
 - Morphology catalog: `[CATALOG_URL]`
 - Redshift and stellar-mass catalog: `[REDSHIFT_CATALOG_URL]`
-- Cutouts: `[CUTOUT_URL]`
+- 128-pixel cutouts: `[CUTOUT_URL]`
 
-`data/Fig3_closest_samples/` should contain one folder per comparison, with names `pre-<type>_cosine` and `finetuned-<type>_cosine` for `edge_on`, `star`, and `mergers`. Inside each folder, images are named `0_*.jpg`, `1_*.jpg`, and so on.
+Full-size JPEGs and FITS cutouts are not included. Contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
 
-## Files already in this repository
+`data/Fig3_closest_samples/` should contain one directory per comparison, named `pre-<type>_cosine` and `finetuned-<type>_cosine`, with `<type>` equal to `edge_on`, `star`, or `mergers`. Images within each directory are named `0_*.jpg`, `1_*.jpg`, and so on.
 
-中文说明：这些小文件随代码一起提供，不必再下载。
+## Files included with the code
 
-- `Fig4a_train_quality_filter.txt`: the ten images used to start the quality filter.
-- `Fig4bc_defective_shuffled.h5`: quality scores used for the score curve and example cutouts.
-- `Fig5_ref_sample.csv`: indices of the reference images shown to annotators.
+- `Fig4a_train_quality_filter.txt`: indices of the ten images used to initialize the quality filter.
+- `Fig4bc_defective_shuffled.h5`: quality scores used for the score distribution and the example cutouts.
+- `Fig5_ref_sample.csv`: indices of the reference images shown to the annotators.
 - `Fig6_main_config.yaml`, `Fig10_display_names.yaml`, `Fig13_umap_labels_config.yaml`: figure settings.
-- `Fig17_classification_probabilities-resnet50-390k-3960-fold0.csv`: class probabilities for the ResNet50 test shown in Fig. 17.
+- `Fig17_classification_probabilities-resnet50-390k-3960-fold0.csv`: class probabilities for the ResNet50 evaluation in Fig. 17.
 
-## Not included
+## Files not included
 
-中文说明：图2的巡天母样本和图中与 GZD 对比所需的星表都不在释放数据里。
+The full DESI Legacy Surveys catalog is not included. It is required for the sky-coverage map in Fig. 2 and for the parent-sample size histogram in Fig. 12. See the main README.
 
-The full DESI Legacy Surveys catalog is not included. It is required only for the sky-coverage map in Fig. 2, and for the parent-sample size histogram in Fig. 12. See the main README.
-
-Galaxy Zoo DECaLS is not included. Download it from the Galaxy Zoo DECaLS data release, [Zenodo 4196266](https://doi.org/10.5281/zenodo.4196266), and build a cross-match before running Fig. 14 or the correlation table. The cross-match CSV must contain an `index` column that matches `index` in `labeled_catalog.csv`.
+Galaxy Zoo DECaLS is not included. Download it from the Galaxy Zoo DECaLS data release, [Zenodo 4196266](https://doi.org/10.5281/zenodo.4196266), and construct a cross-match before running Fig. 14 or the correlation table. The cross-match CSV must contain an `index` column matching `index` in `labeled_catalog.csv`.

@@ -39,6 +39,10 @@ parser.add_argument('--output_dir', type=str, default='output', help='Directory 
 parser.add_argument('--individual_colorbars', action='store_true', 
                    help='Use individual colorbars for each heatmap instead of a shared one')
 parser.add_argument('--prefix', type=str, default='', help='Prefix for output files')
+parser.add_argument('--bar_stem', type=str, default=None,
+                    help='Filename stem for the main-label count panel, without an extension')
+parser.add_argument('--matrix_stem', type=str, default=None,
+                    help='Filename stem for the label-combination panel, without an extension')
 parser.add_argument('--show_row_sums', action='store_true',
                    help='Show row sums (total counts and percentages) next to the matrix in combined plots')
 parser.add_argument('--row_sum_bar_height', type=float, default=0.8,
@@ -993,8 +997,12 @@ def combine_plots(matrix_img, top_bar_img, colorbar_img, output_path, spacing=0.
         matrix_part = img.crop((0, split_y, img.width, img.height))
 
         stem, ext = os.path.splitext(base_path)
-        bar_path = f"{stem}_bar{ext}"
-        matrix_path = f"{stem}_matrix{ext}"
+        if args.bar_stem and args.matrix_stem:
+            bar_path = os.path.join(args.output_dir, f"{args.bar_stem}{ext}")
+            matrix_path = os.path.join(args.output_dir, f"{args.matrix_stem}{ext}")
+        else:
+            bar_path = f"{stem}_bar{ext}"
+            matrix_path = f"{stem}_matrix{ext}"
         bar_part.save(bar_path, dpi=(dpi, dpi))
         matrix_part.save(matrix_path, dpi=(dpi, dpi))
 

@@ -1,17 +1,12 @@
-# Reproducing the BGS morphology figures and tables
+# Reproducing the figures and tables
 
-中文说明：这是给读者用的说明。从仓库根目录运行下面的命令，即可重绘文中大部分图，并重算三张结果表。
+This repository reproduces the figures and quantitative tables of *A Visual Morphology Catalog of Galaxies from DESI BGS with Human-in-the-Loop Calibration*. The released dataset is HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BGS). Run the commands below from the repository root. Figures and tables are written to `output/`, and the output filenames follow the figure numbers in the paper.
 
-This repository draws the figures and recomputes the result tables in the BGS human-in-the-loop morphology paper. Run every command from the repository root. Figures are written to `output/`.
+Two products require data that are not distributed with this code. Section 5 describes both cases. The sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog. Comparisons that use Galaxy Zoo DECaLS (GZD) vote fractions require the official GZD tables.
 
-Two results are intentionally left out, and both are explained again at the end of this page:
+## 1. Environment
 
-- The sky-coverage map in Fig. 2 needs the full DESI Legacy Surveys catalog. That catalog is too large to distribute with this code, so the plotting program is not included.
-- Galaxy Zoo DECaLS (GZD) is not part of the released catalog. Comparisons that use GZD vote fractions need the official GZD tables.
-
-## 1. Set up the environment
-
-中文说明：建议使用 Python 3.8 及以上。安装依赖后，每次开新终端都要设置 `PYTHONPATH`。
+Python 3.8 or a later release is required. Install the dependencies, then set `PYTHONPATH` so that the figure scripts can import the modules in `utils/`. Repeat the `PYTHONPATH` assignment in each new shell.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -19,33 +14,27 @@ export PYTHONPATH=.
 mkdir -p output
 ```
 
-`PYTHONPATH=.` lets the figure scripts import the helpers in `utils/`.
+## 2. Input data
 
-## 2. Put the released data in place
+HAMMER-BGS is distributed separately from this code. The release contains the morphology catalog, the DESI DR1 redshift and stellar-mass catalog, and one 128×128 RGB JPEG per galaxy. Full-size JPEGs and FITS cutouts are not in the release. Place the released files at the paths expected by the scripts:
 
-中文说明：星表和图像另途发布，本仓库只放小的配置和中间文件。下载地址见 `data/README.md`。
-
-Place the released files where the scripts expect them:
-
-| What you downloaded | Path |
+| File | Path |
 | --- | --- |
-| Morphology catalog | `data/labeled_catalog.csv` |
-| Redshift and stellar-mass catalog | `data/labeled_catalog-z-mass_emline.csv` |
-| 128-pixel cutouts, one `<index>.jpg` per galaxy | `data/BGS_ALL_jpg_128/` |
+| Morphology catalog, `labeled_catalog.csv` | `data/labeled_catalog.csv` |
+| DESI DR1 match, `labeled_catalog-z-mass_emline.csv` | `data/labeled_catalog-z-mass_emline.csv` |
+| 128-pixel JPEGs from `BGS_ALL_jpg_128.zip` | `data/BGS_ALL_jpg_128/<index>.jpg` |
 
-The placeholders for those downloads are in [data/README.md](data/README.md). Small inputs that belong with the code — the Fig. 4 score file, the Fig. 5 index list, the Fig. 17 probabilities, and the YAML settings — are already in `data/`.
+Unpacking `BGS_ALL_jpg_128.zip` creates the folder `BGS_ALL_jpg_128/`. Download locations are placeholders in [data/README.md](data/README.md). The repository already contains the smaller inputs used by individual figures: the Fig. 4 score file, the Fig. 5 index list, the Fig. 17 class probabilities, and the YAML configuration files.
 
-Figs. 9, 10, and 11 read the redshift catalog. The image grids read `data/BGS_ALL_jpg_128/`. The other figures read only the morphology catalog, or a small file already in `data/`.
+Figs. 9, 10, and 11 read the redshift catalog. The image grids read `data/BGS_ALL_jpg_128/`. The remaining figures read the morphology catalog or a small file already stored in `data/`.
 
-## 3. Draw the figures
+## 3. Figures
 
-中文说明：下面每条命令对应文中的一幅图。图1是示意图，图2和图12依赖完整巡天星表，因此没有命令。
-
-Fig. 1 is the method schematic. It was drawn as a diagram, not by these scripts.
+Fig. 1 is a schematic of the analysis workflow and is not produced by these scripts.
 
 ### Fig. 3 — neighbors before and after fine-tuning
 
-This grid uses the pre-cropped neighbor images, not the full cutout directory. Create one folder per comparison under `data/Fig3_closest_samples/`:
+This grid uses pre-cropped neighbor images rather than the full cutout directory. Under `data/Fig3_closest_samples/`, create one directory for each comparison:
 
 ```text
 pre-edge_on_cosine/   finetuned-edge_on_cosine/
@@ -53,17 +42,17 @@ pre-star_cosine/      finetuned-star_cosine/
 pre-mergers_cosine/   finetuned-mergers_cosine/
 ```
 
-Name the images `0_*.jpg`, `1_*.jpg`, and so on. Then run:
+Name the images `0_*.jpg`, `1_*.jpg`, and so on, then run:
 
 ```bash
 python scripts/FIG3_draw_comparison_sample_grids.py
 ```
 
-The grid is `output/Fig3_comparison_sample_grids.jpg`.
+The grid is written to `output/Fig3_comparison_sample_grids.jpg`.
 
 ### Fig. 4 — quality filter
 
-Panel (a) shows the ten images that started the filter. Panels (b) and (c) show the score curve and examples around the threshold of 0.1.
+Panel (a) shows the ten images used to initialize the quality filter. Panels (b) and (c) show the score distribution and examples on either side of the threshold 0.1.
 
 ```bash
 python scripts/FIG4a_draw_quality_start_images.py
@@ -78,7 +67,7 @@ Panel (a) is saved as `output/Fig4a_quality_startup_images.pdf` and `.png`. Pane
 python scripts/FIG5_draw_ref_sample_grids.py
 ```
 
-Output: `output/Fig5_ref_sample_grids.jpg`.
+The grid is written to `output/Fig5_ref_sample_grids.jpg`.
 
 ### Fig. 6 — examples of each main class
 
@@ -90,14 +79,20 @@ python scripts/FIG6_visualize_main_label_samples.py --config data/Fig6_main_conf
 
 The first command uses the human labels. The second uses the labels assigned from the combined score.
 
+The first command writes Fig. 7a and Fig. 8a from the human labels. The second writes Fig. 7b and Fig. 8b from the combined-score labels.
+
 ```bash
 python scripts/FIG7AND8_process_and_visualize_labels.py \
   --plot_counts --prefix original \
-  --input_file data/labeled_catalog.csv --output_dir output/Fig7and8a
+  --input_file data/labeled_catalog.csv --output_dir output \
+  --bar_stem Fig7a_original_user_count_matrix_bar \
+  --matrix_stem Fig8a_original_user_count_matrix_matrix
 
 python scripts/FIG7AND8_process_and_visualize_labels.py \
   --plot_counts --prefix combined \
-  --input_file data/labeled_catalog.csv --output_dir output/Fig7and8b \
+  --input_file data/labeled_catalog.csv --output_dir output \
+  --bar_stem Fig7b_combined_user_count_matrix_bar \
+  --matrix_stem Fig8b_combined_user_count_matrix_matrix \
   --main_label_key combined_score_main_label \
   --secondary_label_key combined_score_secondary_label
 ```
@@ -108,7 +103,7 @@ python scripts/FIG7AND8_process_and_visualize_labels.py \
 python scripts/FIG9_z_relation_test.py --legend_layout row_grouped
 ```
 
-The three-class figure is written under `output/`.
+The three-class figure is written to `output/Fig9_z_relation_3class_mass_11_overlay.png`.
 
 ### Fig. 10 — images across redshift
 
@@ -116,7 +111,7 @@ The three-class figure is written under `output/`.
 python scripts/FIG10_plot_redshift_class_image_grid_without_mass.py
 ```
 
-Output: `output/Fig10_redshift_main_label_grid.png`.
+The grid is written to `output/Fig10_redshift_main_label_grid.png`.
 
 ### Fig. 11 — low-mass and high-mass redshift trends
 
@@ -124,27 +119,25 @@ Output: `output/Fig10_redshift_main_label_grid.png`.
 python scripts/FIG11_z_relation_compare_labelcols.py
 ```
 
+Fig. 11a is `output/Fig11a_z_relation_compare_labels_low_mass.png`. Fig. 11b is `output/Fig11b_z_relation_compare_labels_high_mass.png`.
+
 ### Fig. 12 — size histogram of the parent sample
 
-中文说明：这张直方图和天区覆盖图用的是同一套完整 DESI 亮源星表，代码未随仓库发布。
-
-This histogram is produced together with the sky-coverage map, from the full DESI Bright Target catalog. That program is not in this repository. See [What is not included](#5-what-is-not-included).
+This histogram is constructed from the full DESI Bright Target catalog, as is the sky-coverage map in Fig. 2. The corresponding program is not included. See [Section 5](#5-data-and-figures-not-included).
 
 ### Fig. 13 — UMAP of the labels
 
-The coordinates `umap_x` and `umap_y` are already columns in the morphology catalog.
+The coordinates `umap_x` and `umap_y` are columns of the morphology catalog.
 
 ```bash
 python scripts/FIG13_visualize_umap_labels.py --config data/Fig13_umap_labels_config.yaml
 ```
 
-Output: `output/Fig13_umap_labels_visualization.png`.
+The figure is written to `output/Fig13_umap_labels_visualization.png`.
 
-### Figs. 14 and 15 — image grids that compare two labels
+### Figs. 14 and 15 — comparison grids
 
-中文说明：图14要先准备 GZD 交叉匹配表。图15只使用我们自己的星表。
-
-Fig. 15 compares the human main label with the combined-score main label. It needs only the released catalog and cutouts:
+Fig. 15 compares the human main label with the combined-score main label. It requires only the released catalog and cutouts:
 
 ```bash
 python scripts/FIG14AND15_sample_grid_visualizer.py \
@@ -160,7 +153,7 @@ python scripts/FIG14AND15_sample_grid_visualizer.py \
   --output output/Fig15_combined_score_barred_spirals_sample_grid.png
 ```
 
-Fig. 14 compares our `main_label` with a GZD smooth/featured label. Build a CSV that has `index` (the same index as `labeled_catalog.csv`) and a column `label` for the GZD class. Two useful versions are the GZD-5 vote cut and a stricter 40-vote cut. Pass each file as `--cal-file`:
+Fig. 14 compares `main_label` with a GZD smooth or featured label. Prepare a CSV containing `index`, identical to `index` in `labeled_catalog.csv`, and a column `label` for the GZD class. The commands below use a GZD-5 vote threshold and a stricter threshold of 40 votes. Supply each file through `--cal-file`:
 
 ```bash
 python scripts/FIG14AND15_sample_grid_visualizer.py \
@@ -186,7 +179,7 @@ python scripts/FIG14AND15_sample_grid_visualizer.py \
   --output output/Fig14b_gzd_smooth_comparison_grid-40votes.png
 ```
 
-Where to get the GZD catalog is in [What is not included](#5-what-is-not-included).
+The source of the GZD catalog is given in [Section 5](#5-data-and-figures-not-included).
 
 ### Fig. 16 — quality scores of defective systems
 
@@ -194,15 +187,15 @@ Where to get the GZD catalog is in [What is not included](#5-what-is-not-include
 python scripts/FIG16_defective_quality_score.py
 ```
 
-Outputs: `output/Fig16_defective_quality_score.png` and `.pdf`.
+The figure is written to `output/Fig16_defective_quality_score.png` and `.pdf`.
 
-The counts quoted in the completeness discussion (human and combined-score completeness on the expert subset, and the size bins) come from:
+The completeness counts quoted in the text, including the human and combined-score results on the expert subset and the results in the size bins, are produced by:
 
 ```bash
 python scripts/analyze_defective_completeness.py
 ```
 
-That writes `output/defective_completeness/summary.txt` and two panels. The paper shows only the quality-score panel, which is Fig. 16 above. The second panel is an extra diagnostic.
+This command writes `output/defective_completeness/summary.txt` and two panels. The paper shows the quality-score panel, which is Fig. 16. The second panel is retained as a diagnostic and is not included in the paper.
 
 ### Fig. 17 — confusion matrix and ROC curves
 
@@ -210,46 +203,46 @@ That writes `output/defective_completeness/summary.txt` and two panels. The pape
 python scripts/FIG17_analyze_classification_performance.py
 ```
 
-Results go to `output/Fig17_performance_analysis/`. The class probabilities are the file already stored in `data/`.
+Fig. 17a is `output/Fig17a_confusion_matrix_normalized.png`. Fig. 17b is `output/Fig17b_roc_curves.png`. Additional diagnostic plots remain in `output/Fig17_performance_analysis/`. The class probabilities are supplied in `data/`.
 
 ### Fig. 18 — accuracy as a function of score rank
 
-Panel (a) uses one score scale for every class. Panel (b) ranks each class on its own score.
+Panel (a) applies one score scale to every class. Panel (b) ranks the members of each class by that class's own score.
 
 ```bash
 python scripts/FIG18_accuracy_trend_analysis_with_uncertainty.py
 python scripts/FIG18_accuracy_trend_analysis_with_uncertainty.py --per-class
 ```
 
-## 4. Recompute the tables
+Fig. 18a is `output/Fig18a_accuracy_trend_desired_sample_percentage_folds_5.pdf`. Fig. 18b is `output/Fig18b_accuracy_trend_desired_sample_percentage_folds_5_per_class.pdf`.
 
-中文说明：字段说明表是对星表列的描述，没有对应脚本。另外三张表都可以用下面的脚本重算。
+## 4. Tables
 
-Table `dataset_details` lists the columns of the released catalog. It is a schema, so there is no script for it.
+The table of catalog columns is a description of the released schema and has no accompanying script. The three quantitative tables are reproduced as follows.
 
 ### Catalog fractions compared with GZD
 
-`scripts/table_catalog_fractions.py` counts the selections in the “ours” column: smooth versus featured, edge-on disks, bar strength, spiral arms, edge-on bulges, and the two merger definitions. Fractions inside a block use that block as the denominator. Each merger row is instead a fraction of the retained, non-defective sample.
+`scripts/table_catalog_fractions.py` evaluates the selections in the column labeled “ours”: smooth and featured galaxies, edge-on disks, bar strength, spiral arms, edge-on bulges, and the two merger definitions. Within each block, the fraction uses the sum of that block as the denominator. Each merger fraction uses the retained, non-defective sample.
 
 ```bash
 python scripts/table_catalog_fractions.py
 ```
 
-The table is `output/table_catalog_fractions.csv`. GZD’s own rows are not computed here.
+The result is `output/table_catalog_fractions.csv`. Rows derived from GZD are not computed by this script.
 
 ### Calibration metrics
 
-`scripts/table_calibration_metrics.py` evaluates the 3,960 expert-labeled systems. It splits them in half so that each half has the same positive fraction, chooses the score threshold that maximizes F1 on the training half, and reports precision, recall, F1, average precision, and AUC on both halves. The released catalog already contains `mapped_<class>_{density,model,combined}_score`, so the script uses those scores directly.
+`scripts/table_calibration_metrics.py` evaluates the 3,960 expert-labeled systems. The systems are divided into two halves with the same positive fraction. For each score, the threshold is the value that maximizes the F1 score on the training half. Precision, recall, F1, average precision, and area under the ROC curve are then reported for both halves. The released catalog contains `mapped_<class>_{density,model,combined}_score`, and the script uses those columns directly.
 
 ```bash
 python scripts/table_calibration_metrics.py
 ```
 
-The paper’s published table used one particular random partition, and the mapping parameters `(p, q)` were chosen on that partition. Neither the partition nor those parameters are stored in the catalog. This script repeats the evaluation with seed 42. The procedure matches the paper; individual printed digits can differ from the published table.
+The published table was computed on one random partition, and the mapping parameters `(p, q)` were selected on that partition. Neither the partition nor the parameters are stored in the catalog. The script repeats the evaluation with random seed 42. The procedure is the same as that used for the paper; the printed values can differ in the last digits from the published table.
 
 ### Spearman correlation with GZD fractions
 
-`scripts/table_gzd_spearman.py` correlates our unmapped class scores with GZD vote fractions. Prepare a CSV that includes `index` plus the GZD columns named in the paper:
+`scripts/table_gzd_spearman.py` correlates the unmapped class scores with GZD vote fractions. Provide a CSV containing `index` and the GZD columns named in the paper:
 
 - `smooth-or-featured_smooth_fraction`
 - `bar_no_fraction`
@@ -264,21 +257,21 @@ The paper’s published table used one particular random partition, and the mapp
 python scripts/table_gzd_spearman.py --gzd-match data/gzdecals_fractions.csv
 ```
 
-The script prints the Spearman rank correlation, a bootstrap standard deviation, and the number of galaxies with both values present. The published uncertainties were measured on the paper’s matched sample. A different cross-match, or a different bootstrap draw, will move the last digits.
+The script reports the Spearman rank correlation, a bootstrap standard deviation, and the number of galaxies for which both quantities are present. The published uncertainties were measured on the matched sample used in the paper. A different cross-match or a different bootstrap sample changes the final digits.
 
-## 5. What is not included
+## 5. Data and figures not included
 
-中文说明：下面两条例外是数据体积和发布范围造成的，不是脚本缺失后还能用本仓库里的文件补上。
+### Sky coverage and the parent size distribution
 
-### Sky coverage (Fig. 2) and the parent size histogram (Fig. 12)
+An accurate rendering of the sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog for the parent footprint, not only the galaxies retained in the morphology catalog. The same catalog is the parent sample of the `SHAPE_R` histogram in Fig. 12. These files are substantially larger than the released morphology catalog, and the corresponding plotting code is not included. None of the morphology figures in Section 3 requires this catalog.
 
-An accurate sky-coverage map needs every DESI Legacy Surveys source in the parent footprint, not only the galaxies in the morphology catalog. The same full catalog is the parent sample of the `SHAPE_R` histogram in Fig. 12. Those files are far larger than the released morphology catalog, so this repository does not include the plotting code. The morphology figures above do not need that catalog.
+Full-size JPEGs and FITS cutouts are not part of HAMMER-BGS. Readers who need them can contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
 
 ### Galaxy Zoo DECaLS
 
-The released data do not include the GZD catalog. Fig. 14, the GZD rows of the comparison table, and the Spearman table all need vote fractions or vote-based labels from GZD. Download the official release and match it to our `index` yourself:
+The released data do not include the GZD catalog. Fig. 14, the GZD rows of the comparison table, and the Spearman correlation table require GZD vote fractions or labels derived from those votes. Download the official release and match it to `index` in the morphology catalog:
 
 - Galaxy Zoo DECaLS data release: https://doi.org/10.5281/zenodo.4196266
 - Galaxy Zoo data page: https://data.galaxyzoo.org/
 
-The “ours” counts in `table_catalog_fractions.py`, and every figure other than Fig. 14, use only the released morphology catalog.
+The counts in the “ours” column of `table_catalog_fractions.py`, and every figure other than Fig. 14, use only the released morphology catalog.

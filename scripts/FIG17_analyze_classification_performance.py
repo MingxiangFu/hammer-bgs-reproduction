@@ -247,7 +247,7 @@ def main():
     # 绘制ROC曲线并计算AUC
     print(f"Generating ROC curves...")
     auc_scores = plot_roc_curves(y_true_bin, y_pred_proba, classes, 
-                                f"{output_dir}/roc_curves.png")
+                                "output/Fig17b_roc_curves.png")
     
     # 绘制混淆矩阵（计数 & 百分比）
     print(f"Generating confusion matrices...")
@@ -256,7 +256,7 @@ def main():
         y_pred,
         classes,
         f"{output_dir}/confusion_matrix_counts.png",
-        f"{output_dir}/confusion_matrix_normalized.png"
+        "output/Fig17a_confusion_matrix_normalized.png"
     )
     
     # 绘制类别分布

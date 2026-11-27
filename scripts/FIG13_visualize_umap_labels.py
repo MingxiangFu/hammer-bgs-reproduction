@@ -304,7 +304,7 @@ def main():
     parser = argparse.ArgumentParser(description='Visualize UMAP data with main and secondary labels')
     parser.add_argument('--catalog_file', help='Path to the catalog file with UMAP coordinates', 
                        default='data/merged_main_classifications_with_umap.csv')
-    parser.add_argument('--output_file', default='output/umap_labels_visualization.png', 
+    parser.add_argument('--output_file', default='output/Fig13_umap_labels_visualization.png', 
                        help='Output file for visualization')
     parser.add_argument('--config', help='YAML config file to load settings from', 
                        default='categories_config.yaml')
@@ -316,7 +316,7 @@ def main():
     # Create config object, starting with defaults
     config = {
         'catalog_file': 'data/merged_main_classifications_with_umap.csv',
-        'output_file': 'output/umap_labels_visualization.png',
+        'output_file': 'output/Fig13_umap_labels_visualization.png',
         'figure_width': 20,
         'figure_height': 8,
         'umap_alpha': 0.1,

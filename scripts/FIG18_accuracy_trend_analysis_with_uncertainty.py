@@ -27,7 +27,7 @@ matplotlib.rcParams['figure.dpi'] = 300
 matplotlib.rcParams['savefig.dpi'] = 300
 matplotlib.rcParams['savefig.bbox'] = 'tight'
 
-output_dir = "output/Fig18_accuracy_trend_analysis_with_uncertainty"
+output_dir = "output"
 
 if not os.path.exists(output_dir):
     os.makedirs(output_dir)
@@ -603,12 +603,13 @@ ax1.set_ylim([y_min, y_max])
 mode_suffix = f"_{target_class}" if single_class_mode else ""
 sampling_suffix = f"_{sampling_method}_{num_folds if sampling_method == 'folds' else num_bootstrap}"
 output_suffix = f'{mode_suffix}{sampling_suffix}' + ('_per_class' if per_class else '')
+panel = 'b' if per_class else 'a'
 
-output_filename_acc = os.path.join(output_dir, f'Fig18_accuracy_trend_{threshold_method}{output_suffix}.png')
+output_filename_acc = os.path.join(output_dir, f'Fig18{panel}_accuracy_trend_{threshold_method}{output_suffix}.png')
 plt.savefig(output_filename_acc, dpi=300, bbox_inches='tight', facecolor='white', edgecolor='none')
 print(f"\nAccuracy figure saved to: {output_filename_acc}")
 
-output_filename_acc_pdf = os.path.join(output_dir, f'Fig18_accuracy_trend_{threshold_method}{output_suffix}.pdf')
+output_filename_acc_pdf = os.path.join(output_dir, f'Fig18{panel}_accuracy_trend_{threshold_method}{output_suffix}.pdf')
 plt.savefig(output_filename_acc_pdf, dpi=300, bbox_inches='tight', facecolor='white', edgecolor='none')
 print(f"Accuracy figure saved to: {output_filename_acc_pdf}")
 
@@ -631,7 +632,7 @@ for pre_thresh, results in results_by_pre_threshold.items():
         all_results.append(row)
 
 results_df = pd.DataFrame(all_results)
-results_csv = os.path.join(output_dir, f'Fig18_accuracy_trend_{threshold_method}{output_suffix}.csv')
+results_csv = os.path.join(output_dir, f'Fig18{panel}_accuracy_trend_{threshold_method}{output_suffix}.csv')
 results_df.to_csv(results_csv, index=False)
 print(f"Numerical results saved to: {results_csv}")
 

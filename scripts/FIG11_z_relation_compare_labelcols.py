@@ -273,7 +273,8 @@ for subset_df, subset_name, subset_tag in mass_subsets:
     ax.tick_params(axis='both', which='major', labelsize=TICK_FONTSIZE)
     ax.set_ylim(0, 100)
 
-    out_path = os.path.join(OUTPUT_DIR, f'Fig11_z_relation_compare_labels_{subset_tag}.png')
+    panel = {'low_mass': 'a', 'high_mass': 'b'}.get(subset_tag, '')
+    out_path = os.path.join(OUTPUT_DIR, f'Fig11{panel}_z_relation_compare_labels_{subset_tag}.png')
     fig.savefig(out_path, dpi=300, bbox_inches='tight')
     plt.close(fig)
     print(f'  → Saved figure to {out_path}')
