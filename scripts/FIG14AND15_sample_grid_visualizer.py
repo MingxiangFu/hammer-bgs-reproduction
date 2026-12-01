@@ -21,7 +21,7 @@ Example usage
 -------------
 python scripts/sample_grid_visualizer.py \
     --csv labeled_catalog_weighted.csv \
-    --img-dir ../WebDemo2024/Dataset/BGS_ALL_jpg_128 \
+    --img-dir data/BGS_ALL_jpg_128 \
     --category barred_spirals \
     --orig-col main_label \
     --cal-col combined_score_main_label
@@ -368,6 +368,6 @@ python sample_grid_visualizer_for_gzd.py \
     --orig-name Our \
     --cal-name GZD-5 \
     --category smooth \
-    --img-dir ../../WebDemo2024/Dataset/BGS_ALL_jpg_128 \
+    --img-dir data/BGS_ALL_jpg_128 \
     --output outout/gzd_smooth_comparison_grid-5votes.png
 '''

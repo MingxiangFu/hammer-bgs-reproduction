@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import glob
 
-#img_dir = "../../WebDemo2024/Dataset/BGS_ALL_jpg_fullsize"
+#img_dir = "data/BGS_ALL_jpg_128"
 types = ['edge_on','star','mergers']
 image_size = 192
 sample_num_per_class = 4
