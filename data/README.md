@@ -13,11 +13,11 @@ HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BG
 
 `BGS_ALL_jpg_128.zip` unpacks to `BGS_ALL_jpg_128/`. Each image is `<index>.jpg`.
 
-Download placeholders:
+Download link:
 
-- Morphology catalog: `[CATALOG_URL]`
-- Redshift and stellar-mass catalog: `[REDSHIFT_CATALOG_URL]`
-- 128-pixel cutouts: `[CUTOUT_URL]`
+<https://nadc.china-vo.org/res/r101949/>
+
+The link above may not be available for downloading files during the submission, check the temporary link <https://pan.cstcloud.cn/s/RpTFH3x2RJM> in this situation.
 
 Full-size JPEGs and FITS cutouts are not included. Contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
 
