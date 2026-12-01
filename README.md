@@ -24,7 +24,7 @@ HAMMER-BGS is distributed separately from this code. The release contains the mo
 | DESI DR1 match, `labeled_catalog-z-mass_emline.csv` | `data/labeled_catalog-z-mass_emline.csv` |
 | 128-pixel JPEGs from `BGS_ALL_jpg_128.zip` | `data/BGS_ALL_jpg_128/<index>.jpg` |
 
-Unpacking `BGS_ALL_jpg_128.zip` creates the folder `BGS_ALL_jpg_128/`. Download locations are placeholders in [data/README.md](data/README.md). The repository already contains the smaller inputs used by individual figures: the Fig. 4 score file, the Fig. 5 index list, the Fig. 17 class probabilities, and the YAML configuration files.
+Unpacking `BGS_ALL_jpg_128.zip` creates the folder `BGS_ALL_jpg_128/`. Download locations are in [data/README.md](data/README.md). The repository already contains the smaller inputs used by individual figures: the Fig. 4 score file, the Fig. 5 index list, the Fig. 17 class probabilities, and the YAML configuration files.
 
 Figs. 9, 10, and 11 read the redshift catalog. The image grids read `data/BGS_ALL_jpg_128/`. The remaining figures read the morphology catalog or a small file already stored in `data/`.
 
