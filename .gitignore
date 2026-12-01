@@ -8,6 +8,7 @@ data/labeled_catalog.csv
 data/labeled_catalog-z-mass_emline.csv
 data/BGS_ALL_jpg_128/
 data/BGS_fullsize/
+data/legacy_survey_fits/
 data/Fig3_closest_samples/
 data/*gzd*
 data/*gzdecals*

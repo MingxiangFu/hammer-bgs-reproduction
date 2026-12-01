@@ -645,7 +645,7 @@ def write_text_summary(summary):
 
 
 def write_figure(retained_q, expert_def_q, expert_ok_q, human_def_q, curve_df, combined_stats):
-    from FIG16_defective_quality_score import save_quality_score_figure
+    from FIG17_defective_quality_score import save_quality_score_figure
 
     save_quality_score_figure(
         {

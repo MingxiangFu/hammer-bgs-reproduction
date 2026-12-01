@@ -37,7 +37,7 @@ mpl.rcParams['figure.dpi'] = 300  # 提升分辨率，适合论文插图
 
 # 文件路径
 catalog_path = "data/labeled_catalog.csv"
-probabilities_path = "data/Fig17_classification_probabilities-resnet50-390k-3960-fold0.csv"
+probabilities_path = "data/Fig18_classification_probabilities-resnet50-390k-3960-fold0.csv"
 truth_column = 'main_label_expert'
 #truth_column = 'main_label'
 # 类别定义
@@ -211,7 +211,7 @@ def plot_class_distribution(y_true, y_pred, classes, save_path):
 
 def main():
     # 创建输出目录
-    output_dir = "output/Fig17_performance_analysis"
+    output_dir = "output/Fig18_performance_analysis"
     os.makedirs(output_dir, exist_ok=True)
     
     # 加载和合并数据
@@ -247,7 +247,7 @@ def main():
     # 绘制ROC曲线并计算AUC
     print(f"Generating ROC curves...")
     auc_scores = plot_roc_curves(y_true_bin, y_pred_proba, classes, 
-                                "output/Fig17b_roc_curves.png")
+                                "output/Fig18b_roc_curves.png")
     
     # 绘制混淆矩阵（计数 & 百分比）
     print(f"Generating confusion matrices...")
@@ -256,7 +256,7 @@ def main():
         y_pred,
         classes,
         f"{output_dir}/confusion_matrix_counts.png",
-        "output/Fig17a_confusion_matrix_normalized.png"
+        "output/Fig18a_confusion_matrix_normalized.png"
     )
     
     # 绘制类别分布

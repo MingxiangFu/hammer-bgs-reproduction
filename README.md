@@ -2,7 +2,7 @@
 
 This repository reproduces the figures and quantitative tables of *A Visual Morphology Catalog of Galaxies from DESI BGS with Human-in-the-Loop Calibration* (submitted to ApJS). The released dataset is HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BGS). Run the commands below from the repository root. Figures and tables are written to `output/`, and the output filenames follow the figure numbers in the paper.
 
-Two products require data that are not distributed with this code. Section 5 describes both cases. The sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog. Comparisons that use Galaxy Zoo DECaLS (GZD) vote fractions require the official GZD tables.
+Two products require data that are not distributed with this code, and one figure downloads cutouts while it runs. Section 5 describes these cases. The sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog. Fig. 15 measures an aperture signal-to-noise ratio on DR9 FITS cutouts. Comparisons that use Galaxy Zoo DECaLS (GZD) vote fractions require the official GZD tables.
 
 ## 1. Environment
 
@@ -24,9 +24,9 @@ HAMMER-BGS is distributed separately from this code. The release contains the mo
 | DESI DR1 match, `labeled_catalog-z-mass_emline.csv` | `data/labeled_catalog-z-mass_emline.csv` |
 | 128-pixel JPEGs from `BGS_ALL_jpg_128.zip` | `data/BGS_ALL_jpg_128/<index>.jpg` |
 
-Unpacking `BGS_ALL_jpg_128.zip` creates the folder `BGS_ALL_jpg_128/`. Download locations are in [data/README.md](data/README.md). The repository already contains the smaller inputs used by individual figures: the Fig. 4 score file, the Fig. 5 index list, the Fig. 17 class probabilities, and the YAML configuration files.
+Unpacking `BGS_ALL_jpg_128.zip` creates the folder `BGS_ALL_jpg_128/`. Download locations are in [data/README.md](data/README.md). The repository already contains the smaller inputs used by individual figures: the Fig. 4 score file, the Fig. 5 index list, the Fig. 18 class probabilities, and the YAML configuration files.
 
-Figs. 9, 10, and 11 read the redshift catalog. The image grids read `data/BGS_ALL_jpg_128/`. The remaining figures read the morphology catalog or a small file already stored in `data/`.
+Figs. 9, 10, and 11 read the redshift catalog. The image grids read `data/BGS_ALL_jpg_128/`. Fig. 15 downloads DR9 FITS cutouts. The remaining figures read the morphology catalog or a small file already stored in `data/`.
 
 ## 3. Figures
 
@@ -135,28 +135,12 @@ python scripts/FIG13_visualize_umap_labels.py --config data/Fig13_umap_labels_co
 
 The figure is written to `output/Fig13_umap_labels_visualization.png`.
 
-### Figs. 14 and 15 — comparison grids
-
-Fig. 15 compares the human main label with the combined-score main label. It requires only the released catalog and cutouts:
-
-```bash
-python scripts/FIG14AND15_sample_grid_visualizer.py \
-  --orig-file data/labeled_catalog.csv \
-  --cal-file data/labeled_catalog.csv \
-  --orig-col main_label \
-  --cal-col combined_score_main_label \
-  --orig-name Original \
-  --cal-name Calibrated \
-  --rows-per-quadrant 4 \
-  --category barred_spirals \
-  --img-dir data/BGS_ALL_jpg_128 \
-  --output output/Fig15_combined_score_barred_spirals_sample_grid.png
-```
+### Fig. 14 — comparison with Galaxy Zoo DECaLS
 
 Fig. 14 compares `main_label` with a GZD smooth or featured label. Prepare a CSV containing `index`, identical to `index` in `labeled_catalog.csv`, and a column `label` for the GZD class. The commands below use a GZD-5 vote threshold and a stricter threshold of 40 votes. Supply each file through `--cal-file`:
 
 ```bash
-python scripts/FIG14AND15_sample_grid_visualizer.py \
+python scripts/FIG14AND16_sample_grid_visualizer.py \
   --orig-file data/labeled_catalog.csv \
   --cal-file data/gzdecals_match_smooth-5votes.csv \
   --orig-col main_label \
@@ -167,7 +151,7 @@ python scripts/FIG14AND15_sample_grid_visualizer.py \
   --img-dir data/BGS_ALL_jpg_128 \
   --output output/Fig14a_gzd_smooth_comparison_grid-5votes.png
 
-python scripts/FIG14AND15_sample_grid_visualizer.py \
+python scripts/FIG14AND16_sample_grid_visualizer.py \
   --orig-file data/labeled_catalog.csv \
   --cal-file data/gzdecals_match_smooth-40votes.csv \
   --orig-col main_label \
@@ -181,13 +165,48 @@ python scripts/FIG14AND15_sample_grid_visualizer.py \
 
 The source of the GZD catalog is given in [Section 5](#5-data-and-figures-not-included).
 
-### Fig. 16 — quality scores of defective systems
+### Fig. 15 — accuracy versus size, flux, and aperture SNR
+
+On the 3,960 galaxies with an expert main label, this figure compares `main_label` with `main_label_expert` in equal-count bins of `shape_r`, `flux_r`, and an *r*-band aperture signal-to-noise ratio. The signal-to-noise ratio is measured on a DESI Legacy Imaging Surveys DR9 coadd and its inverse-variance image, inside a circle of radius `2 * shape_r`. The paper figure is the version with the catalog-wide accuracy drawn as a horizontal band.
+
+The FITS cutouts are not in HAMMER-BGS. The download command retrieves one uncompressed cutout per expert galaxy and writes it under `data/legacy_survey_fits/`. A full run is about 3,960 files. Use `--limit` for a short test.
 
 ```bash
-python scripts/FIG16_defective_quality_score.py
+python scripts/FIG15_accuracy_vs_observables.py download --workers 4
+python scripts/FIG15_accuracy_vs_observables.py analyze
 ```
 
-The figure is written to `output/Fig16_defective_quality_score.png` and `.pdf`.
+The paper figure is `output/Fig15_accuracy_shape_flux_snr_global.pdf`. Measurements and the signal-to-noise diagnostic are written to `output/Fig15_accuracy_vs_observables/`. To redraw the paper figure from an existing measurement table:
+
+```bash
+python scripts/FIG15_accuracy_vs_observables.py figure
+```
+
+### Fig. 16 — calibration example for barred spirals
+
+Fig. 16 compares the human main label with the combined-score main label. It requires only the released catalog and cutouts:
+
+```bash
+python scripts/FIG14AND16_sample_grid_visualizer.py \
+  --orig-file data/labeled_catalog.csv \
+  --cal-file data/labeled_catalog.csv \
+  --orig-col main_label \
+  --cal-col combined_score_main_label \
+  --orig-name Original \
+  --cal-name Calibrated \
+  --rows-per-quadrant 4 \
+  --category barred_spirals \
+  --img-dir data/BGS_ALL_jpg_128 \
+  --output output/Fig16_combined_score_barred_spirals_sample_grid.png
+```
+
+### Fig. 17 — quality scores of defective systems
+
+```bash
+python scripts/FIG17_defective_quality_score.py
+```
+
+The figure is written to `output/Fig17_defective_quality_score.png` and `.pdf`.
 
 The completeness counts quoted in the text, including the human and combined-score results on the expert subset and the results in the size bins, are produced by:
 
@@ -195,26 +214,26 @@ The completeness counts quoted in the text, including the human and combined-sco
 python scripts/analyze_defective_completeness.py
 ```
 
-This command writes `output/defective_completeness/summary.txt` and two panels. The paper shows the quality-score panel, which is Fig. 16. The second panel is retained as a diagnostic and is not included in the paper.
+This command writes `output/defective_completeness/summary.txt` and two panels. The paper shows the quality-score panel, which is Fig. 17. The second panel is retained as a diagnostic and is not included in the paper.
 
-### Fig. 17 — confusion matrix and ROC curves
+### Fig. 18 — confusion matrix and ROC curves
 
 ```bash
-python scripts/FIG17_analyze_classification_performance.py
+python scripts/FIG18_analyze_classification_performance.py
 ```
 
-Fig. 17a is `output/Fig17a_confusion_matrix_normalized.png`. Fig. 17b is `output/Fig17b_roc_curves.png`. Additional diagnostic plots remain in `output/Fig17_performance_analysis/`. The class probabilities are supplied in `data/`.
+Fig. 18a is `output/Fig18a_confusion_matrix_normalized.png`. Fig. 18b is `output/Fig18b_roc_curves.png`. Additional diagnostic plots remain in `output/Fig18_performance_analysis/`. The class probabilities are supplied in `data/`.
 
-### Fig. 18 — accuracy as a function of score rank
+### Fig. 19 — accuracy as a function of score rank
 
 Panel (a) applies one score scale to every class. Panel (b) ranks the members of each class by that class's own score.
 
 ```bash
-python scripts/FIG18_accuracy_trend_analysis_with_uncertainty.py
-python scripts/FIG18_accuracy_trend_analysis_with_uncertainty.py --per-class
+python scripts/FIG19_accuracy_trend_analysis_with_uncertainty.py
+python scripts/FIG19_accuracy_trend_analysis_with_uncertainty.py --per-class
 ```
 
-Fig. 18a is `output/Fig18a_accuracy_trend_desired_sample_percentage_folds_5.pdf`. Fig. 18b is `output/Fig18b_accuracy_trend_desired_sample_percentage_folds_5_per_class.pdf`.
+Fig. 19a is `output/Fig19a_accuracy_trend_desired_sample_percentage_folds_5.pdf`. Fig. 19b is `output/Fig19b_accuracy_trend_desired_sample_percentage_folds_5_per_class.pdf`.
 
 ## 4. Tables
 
@@ -265,7 +284,7 @@ The script reports the Spearman rank correlation, a bootstrap standard deviation
 
 An accurate rendering of the sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog for the parent footprint, not only the galaxies retained in the morphology catalog. The same catalog is the parent sample of the `SHAPE_R` histogram in Fig. 12. These files are substantially larger than the released morphology catalog, and the corresponding plotting code is not included. None of the morphology figures in Section 3 requires this catalog.
 
-Full-size JPEGs and FITS cutouts are not part of HAMMER-BGS. Readers who need them can contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
+Full-size JPEGs are not part of HAMMER-BGS. Fig. 15 downloads the DR9 coadd and inverse-variance cutouts it needs. Readers who need other full-size JPEGs or FITS cutouts can contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
 
 ### Galaxy Zoo DECaLS
 
@@ -274,4 +293,4 @@ The released data do not include the GZD catalog. Fig. 14, the GZD rows of the c
 - Galaxy Zoo DECaLS data release: https://doi.org/10.5281/zenodo.4196266
 - Galaxy Zoo data page: https://data.galaxyzoo.org/
 
-The counts in the “ours” column of `table_catalog_fractions.py`, and every figure other than Fig. 14, use only the released morphology catalog.
+The counts in the “ours” column of `table_catalog_fractions.py`, and every figure other than Figs. 2, 12, 14, and 15, use only the released morphology catalog and the small files stored in this repository. Fig. 15 also uses DR9 cutouts downloaded by its script.

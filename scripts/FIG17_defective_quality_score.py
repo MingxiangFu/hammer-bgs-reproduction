@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Fig. 16: cumulative quality-score distributions of the retained sample.
+"""Fig. 17: cumulative quality-score distributions of the retained sample.
 
 Replaces the removed combined-class redshift figure. Only the quality-score
 panel is used in the revised article. The legend sits above the axes in a
@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 CATALOG = "data/labeled_catalog.csv"
-OUTPUT_PNG = "output/Fig16_defective_quality_score.png"
-OUTPUT_PDF = "output/Fig16_defective_quality_score.pdf"
+OUTPUT_PNG = "output/Fig17_defective_quality_score.png"
+OUTPUT_PDF = "output/Fig17_defective_quality_score.pdf"
 QUALITY_THRESHOLD = 0.1
 
 LABEL_SIZE = 18
