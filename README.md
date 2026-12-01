@@ -1,6 +1,6 @@
 # Reproducing the figures and tables
 
-This repository reproduces the figures and quantitative tables of *A Visual Morphology Catalog of Galaxies from DESI BGS with Human-in-the-Loop Calibration*. The released dataset is HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BGS). Run the commands below from the repository root. Figures and tables are written to `output/`, and the output filenames follow the figure numbers in the paper.
+This repository reproduces the figures and quantitative tables of *A Visual Morphology Catalog of Galaxies from DESI BGS with Human-in-the-Loop Calibration* (submitted to ApJS). The released dataset is HAMMER-BGS (Human Annotated Morphology with Machine and Expert Refinement for BGS). Run the commands below from the repository root. Figures and tables are written to `output/`, and the output filenames follow the figure numbers in the paper.
 
 Two products require data that are not distributed with this code. Section 5 describes both cases. The sky-coverage map in Fig. 2 requires the full DESI Legacy Surveys catalog. Comparisons that use Galaxy Zoo DECaLS (GZD) vote fractions require the official GZD tables.
 
