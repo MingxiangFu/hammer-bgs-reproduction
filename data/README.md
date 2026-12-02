@@ -17,8 +17,6 @@ Download link:
 
 <https://nadc.china-vo.org/res/r101949/>
 
-The link above may not be available for downloading files during the submission, check the temporary link <https://pan.cstcloud.cn/s/RpTFH3x2RJM> in this situation.
-
 Full-size JPEGs are not included. Fig. 15 downloads DR9 coadd and inverse-variance cutouts into `data/legacy_survey_fits/`. For any other full-size JPEG or FITS cutout, contact the authors, or obtain the official DESI Legacy Imaging Surveys DR9 images as described at <https://www.legacysurvey.org/dr9/description/#obtaining-images-and-raw-data>.
 
 `data/Fig3_closest_samples/` should contain one directory per comparison, named `pre-<type>_cosine` and `finetuned-<type>_cosine`, with `<type>` equal to `edge_on`, `star`, or `mergers`. Images within each directory are named `0_*.jpg`, `1_*.jpg`, and so on.
